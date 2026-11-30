@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="guard.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+
+    </style>
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <div class="container-fluid text-bg-info text-dark p-2 d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none m-0 me-4" href="#">
+                <img src="img/logo.jpg" alt="Logo" width="60" height="60">
+                <span class="ms-2 fw-bold">Shop QUAN AO</span>
+            </a>
+
+            <form class="d-flex m-0 me-auto" style="width: 350px;">
+            <input class="form-control me-2" type="text" placeholder="Search">
+            <button class="btn btn-primary" type="button">Search</button>
+        </form>
+
+            <ul class="nav d-flex m-0 align-items-center me-2">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="">Khuyến Mãi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="product.html">Sản Phẩm</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="tintuc.html">Tin Tức</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="">Liên hệ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold d-flex align-items-center gap-2" href="cart.html">
+
+                        <span class="position-relative fs-5 lh-1">
+                            <i class="bi bi-cart3"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 10px;" id="countCart">0</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="container-fluid bg-warning">
+            <ul class="nav">
+                <li class="nav-item">
+                    <img src="" alt="">
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">QUAN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">AO</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">AO KHOAC</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">AO LEN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">QUAN DAI</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container p-2">
+        <div class="row">
+            <div class="banner">
+                <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="img/banner1.jpg" alt="Los Angeles" class="d-block w-100">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/banner2.png" alt="Chicago" class="d-block w-100">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/banner3.jpg" alt="New York" class="d-block w-100">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <h1>Sản phẩm khuyến mãi</h1>
+        </div>
+        <div class="row" id="km"></div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <h1>Sản phẩm bán chạy</h1>
+        </div>
+        <div class="row" id="bc"></div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <h1>Sản phẩm hot</h1>
+        </div>
+        <div class="row" id="hot"></div>
+    </div>
+
+
+    <footer class="my-footer">
+        <h3>SHOP QUẦN ÁO NAM</h3>
+        <p>Địa chỉ: Số 123 Đường ABC, TP. HCM</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>&copy; 2026 Bản quyền thuộc về Shop Quần Áo.</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script>
+
+
+        let km = products.filter(a => a.special == "km").slice(0, 8);
+        let bc = products.filter(a => a.special == "bc").slice(0, 8);
+        let hot = products.filter(a => a.special == "hot").slice(0, 8);
+
+
+
+
+        for (let i = 0; i < km.length; i++) {
+            document.getElementById("km").innerHTML +=
+                `<div class="col-md-3 ">
+                <div class="product p-2">
+                    <img src="img/${km[i].img}" alt="">
+                    <h3>${km[i].name}</h3>  
+                    <p>${km[i].describe}</p>
+                    <h4>${km[i].gia}</h4>
+                    <button type="button" class="btn btn-info">Mua ngay</button>
+                    <button type="button" class="btn btn-dark" onclick="detail(${km[i].id})">Chi Tiết</button>
+                </div>
+            </div>`
+        };
+
+        for (let i = 0; i < bc.length; i++) {
+            document.getElementById("bc").innerHTML +=
+                `<div class="col-md-3 ">
+                <div class="product p-2">
+                    <img src="img/${bc[i].img}" alt="">
+                    <h3>${bc[i].name}</h3>  
+                    <p>${bc[i].describe}</p>
+                    <h4>${bc[i].gia}</h4>
+                    <button type="button" class="btn btn-info">Mua ngay</button>
+                    <button type="button" class="btn btn-dark" onclick="detail(${bc[i].id})">Chi Tiết</button>
+                </div>
+            </div>`
+        };
+        for (let i = 0; i < hot.length; i++) {
+            document.getElementById("hot").innerHTML +=
+                `<div class="col-md-3 ">
+                <div class="product p-2">
+                    <img src="img/${hot[i].img}" alt="">
+                    <h3>${hot[i].name}</h3>  
+                    <p>${hot[i].describe}</p>
+                    <h4>${hot[i].gia}</h4>
+                    <button type="button" class="btn btn-info">Mua ngay</button>
+                    <button type="button" class="btn btn-dark" onclick="detail(${hot[i].id})">Chi Tiết</button>
+                </div>
+            </div>`
+        }
+        function detail(i) {
+            window.location.href = `detail.html?id=${i}`
+        }
+    </script>
+    <script src="auth.js"></script>
+    <script src="countcart.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

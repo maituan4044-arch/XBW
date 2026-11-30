@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="guard.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container-fluid bg-info text-dark p-2 d-flex align-items-center">
+        <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none m-0 me-4" href="#">
+            <img src="img/logo.jpg" alt="Logo" width="60" height="60">
+            <span class="ms-2 fw-bold">Shop QUAN AO</span>
+        </a>
+
+        <form class="d-flex m-0 me-auto" style="width: 350px;">
+            <input class="form-control me-2" type="text" placeholder="Search">
+            <button class="btn btn-primary" type="button">Search</button>
+        </form>
+
+        <ul class="nav d-flex m-0 align-items-center me-2">
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" href="">Khuyến Mãi</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" href="product.html">Sản Phẩm</a>
+            </li>
+            <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="tintuc.html">Tin Tức</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" href="">Liên hệ</a>
+            </li>
+                     <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold d-flex align-items-center gap-2" href="">
+                        
+                        <span class="position-relative fs-5 lh-1">
+                            <i class="bi bi-cart3"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 10px;" id="countCart">0</span>
+                        </span>
+                    </a>
+                </li>
+        </ul>
+    </div>
+
+    <div class="container-fluid bg-warning">
+        <ul class="nav">
+            <li class="nav-item">
+                <img src="" alt="">
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">QUAN</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO KHOAC</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO LEN</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">QUAN DAI</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container my-3">
+        <div class="row">
+            <h1>Thông tin giỏ hàng</h1>
+        </div>
+        <div class="row" id="cart">
+            <table class="border border-black table-bordered text-center align-middle">
+                <tr>
+                    <th class="p-2">Stt</th>
+                    <th class="p-2">Tên sản phẩm</th>
+                    <th class="p-2">Hình</th>
+                    <th class="p-2">Giá</th>
+                    <th class="p-2">Số lượng</th>
+                    <th class="p-2">Thành tiền</th>
+                    <th class="p-2">Thao tác</th>
+                </tr>
+                <tbody id="showcart">
+
+                </tbody>
+                <tr>
+                    <th>Tổng thành tiền</th>
+                    <th colspan="5" id="tongtien"></th>
+                    <th><button type="button" class="btn btn-danger">Thanh toán</button></th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <h1>Sản phẩm hot</h1>
+        </div>
+        <div class="row" id="products-hot">
+        </div>
+    </div>
+
+
+
+
+    <footer class="my-footer">
+        <h3>SHOP QUẦN ÁO NAM</h3>
+        <p>Địa chỉ: Số 123 Đường ABC, TP. HCM</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>&copy; 2026 Bản quyền thuộc về Shop Quần Áo.</p>
+    </footer>
+
+
+
+
+    <script src="products.js"></script>
+    <script>
+
+        let countcart
+        for (let i = 0; i < products.length; i++) {
+            document.getElementById("products-hot").innerHTML += `
+                <div class="col-md-3 ">
+            <div class="product p-2">
+                    <img src="img/${products[i].img}" alt="">
+                    <h3>${products[i].name}</h3>
+                    <p>${products[i].describe}</p>
+                    <h4>${products[i].price}</h4>
+                    <button type="button" class="btn btn-danger mt-auto" onclick=addCart(${i},${products[i].id})>Mua ngay</button>
+                    <button type="button" class="btn btn-success" onclick=detail(${products[i].id})>Chi tiết</button>
+                 </div>
+             </div>`
+        }
+        function detail(id) {
+            window.location.href = `detail.html?id=${id}` // chuyển sang trang detail.html
+        }
+
+
+        //var giohang=[];
+        // Trường hợp tạo biến dùng localStorage
+        var giohang = JSON.parse(localStorage.getItem('giohang_Storage')) || [];
+
+        function addCart(index, ID) {
+            // gio hàng của mình hiện tại là null
+            if (giohang.length === 0) {
+                alert('Sản phẩm đầu tiên được thêm vào giỏ hàng');
+                products[index].sl = 1;
+                giohang.push(products[index]);
+            } else {
+                for (var k = 0; k < giohang.length; k++) {
+                    // giỏ hàng đã có sp - sp đã add rồi => chỉ tăng SL thôi
+                    if (giohang[k].id == ID) {
+                        giohang[k].sl++;
+                        alert('Sản phẩm đã có trong giỏ hàng, số lượng sẽ tăng 1');
+                        break;
+                    }
+                }
+                //gio hàng mình đã có sp, trước đó chưa thêm
+                if (k == giohang.length) {
+                    alert('Sản phẩm đã được thêm mới vào giỏ hàng');
+                    products[index].sl = 1;
+                    giohang.push(products[index]);
+                }
+            }
+            // gán giỏ hàng vào localStorage
+            localStorage.setItem("giohang_Storage", JSON.stringify(giohang));
+            viewCart();
+            countCart();
+        }
+
+        function viewCart() {
+            let tongtien = 0;
+            let stt = 0;
+            let thanhtien = 0;
+            let kq = '';
+            document.getElementById(`cart`).style.display = 'block';
+            for (let i = 0; i < giohang.length; i++) {
+                thanhtien = giohang[i].price * giohang[i].sl;
+                tongtien += thanhtien;
+                kq +=
+                    `
+                    <tr>
+                       <td>${i + 1}</td>
+                    <td>${giohang[i].name}</td>
+                    <td><img src="img/${giohang[i].img}" alt="" style="width: 40px;"></td>
+                    <td>${giohang[i].price.toLocaleString("vi-VN")}đ</td>
+                    <td>${giohang[i].sl}</td>
+                    <td>${thanhtien.toLocaleString("vi-VN")}đ</td>
+                    <td><button type="text" class="remove_button fm" onclick="remove(${i})">Xoá</button></td>   
+                    </tr>
+                    `
+            }
+            document.getElementById("showcart").innerHTML = kq;
+            document.getElementById("tongtien").innerText = tongtien.toLocaleString("vi-VN") + "đ";
+        }
+        function remove(i) {
+            giohang.splice(i, 1);
+            localStorage.setItem("giohang_Storage", JSON.stringify(giohang));
+            viewCart();
+            countCart();
+        }
+        function countCart() {
+            count = 0;
+            for (let i = 0; i < giohang.length; i++) {
+                count += giohang[i].sl;
+
+            }
+            console.log(count);
+            document.getElementById("countCart").innerText = count;
+
+        }
+        // Hiện giỏ hàng đã lưu khi mở trang
+        if (giohang.length > 0) viewCart();
+
+
+
+
+
+
+    </script>
+    <script src="auth.js"></script>
+    <script src="countcart.js"></script>
+</body>
+
+</html>

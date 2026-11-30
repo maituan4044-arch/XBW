@@ -1,0 +1,47 @@
+const products = [
+  { id: 1, name: "Giày Nike Air Force 1", img: "gt/gt.jpg", price: 2500000, gia: "2.500.000đ", describe: "Giày thể thao thiết kế trẻ trung, năng động.", category: "gt", special: "km" },
+  { id: 2, name: "Giày Adidas Superstar", img: "gt/gt1.jpg", price: 1800000, gia: "1.800.000đ", describe: "Phong cách cổ điển, dễ phối đồ.", category: "gt", special: "bc" },
+  { id: 3, name: "Giày Converse Chuck Taylor", img: "gt/gt2.jpg", price: 1200000, gia: "1.200.000đ", describe: "Cổ cao, phù hợp phong cách casual.", category: "gt", special: "hot" },
+  { id: 4, name: "Giày Puma Suede", img: "gt/gt3.jpg", price: 1500000, gia: "1.500.000đ", describe: "Chất liệu da lộn mềm, đế êm.", category: "gt", special: "km" },
+  { id: 5, name: "Giày New Balance 530", img: "gt/gt4.jpg", price: 2200000, gia: "2.200.000đ", describe: "Đế dày êm chân, phong cách retro.", category: "gt", special: "bc" },
+  { id: 6, name: "Giày Vans Old Skool", img: "gt/gt5.jpg", price: 1350000, gia: "1.350.000đ", describe: "Thiết kế skate bền bỉ, dễ đi hằng ngày.", category: "gt", special: "hot" },
+  { id: 7, name: "Giày Running Pro", img: "gt/gt6.jpg", price: 1650000, gia: "1.650.000đ", describe: "Nhẹ, thoáng, hỗ trợ chạy bộ.", category: "gt", special: "km" },
+  { id: 8, name: "Giày Sneaker Trắng", img: "gt/gt8.jpg", price: 990000, gia: "990.000đ", describe: "Sneaker trắng basic, dễ phối mọi outfit.", category: "gt", special: "bc" },
+
+  { id: 9, name: "Quần Jean ống rộng", img: "quan/quan1.webp", price: 450000, gia: "450.000đ", describe: "Jean ống rộng trẻ trung, denim bền đẹp.", category: "quan", special: "km" },
+  { id: 10, name: "Quần Tây Nam", img: "quan/quan2.webp", price: 550000, gia: "550.000đ", describe: "Form slim fit, hợp đi làm và đi chơi.", category: "quan", special: "bc" },
+  { id: 11, name: "Quần Jogger", img: "quan/quan3.webp", price: 350000, gia: "350.000đ", describe: "Jogger thể thao thoải mái, vải co giãn.", category: "quan", special: "hot" },
+  { id: 12, name: "Quần Short Kaki", img: "quan/quan4.webp", price: 280000, gia: "280.000đ", describe: "Short kaki mát mẻ cho mùa hè.", category: "quan", special: "km" },
+  { id: 13, name: "Quần Short Thể Thao", img: "quan/quan5.webp", price: 220000, gia: "220.000đ", describe: "Vải thun thoáng khí, thấm hút tốt.", category: "quan", special: "bc" },
+  { id: 14, name: "Quần Jean Slim", img: "quan/quan6.webp", price: 480000, gia: "480.000đ", describe: "Jean ôm vừa phải, tôn dáng.", category: "quan", special: "hot" },
+  { id: 15, name: "Quần Short Jean", img: "quan/quan7.webp", price: 320000, gia: "320.000đ", describe: "Short jean cá tính, năng động.", category: "quan", special: "km" },
+  { id: 16, name: "Quần Baggy", img: "quan/quan8.webp", price: 420000, gia: "420.000đ", describe: "Baggy rộng rãi, phong cách đường phố.", category: "quan", special: "bc" },
+
+  { id: 17, name: "Áo thun basic", img: "ao/ao1.jpg", price: 199000, gia: "199.000đ", describe: "Cotton mềm mại, đơn giản dễ phối.", category: "ao", special: "km" },
+  { id: 18, name: "Áo Polo nam", img: "ao/ao2.jpg", price: 320000, gia: "320.000đ", describe: "Thiết kế thanh lịch, nhiều hoàn cảnh.", category: "ao", special: "bc" },
+  { id: 19, name: "Áo sơ mi trắng", img: "ao/ao3.jpg", price: 400000, gia: "400.000đ", describe: "Form regular, phong cách lịch sự.", category: "ao", special: "hot" },
+  { id: 20, name: "Áo thun cổ tròn", img: "ao/ao4.jpg", price: 180000, gia: "180.000đ", describe: "Cổ tròn cơ bản, chất vải mát.", category: "ao", special: "km" },
+  { id: 21, name: "Áo Polo phối màu", img: "ao/ao5.jpg", price: 350000, gia: "350.000đ", describe: "Phối màu tay áo nổi bật.", category: "ao", special: "bc" },
+  { id: 22, name: "Áo sơ mi sọc", img: "ao/ao6.jpg", price: 420000, gia: "420.000đ", describe: "Họa tiết sọc trẻ trung.", category: "ao", special: "hot" },
+  { id: 23, name: "Áo thun in hình", img: "ao/ao7.jpg", price: 230000, gia: "230.000đ", describe: "In hình cá tính, form rộng.", category: "ao", special: "km" },
+  { id: 24, name: "Áo Polo thể thao", img: "ao/ao8.jpg", price: 290000, gia: "290.000đ", describe: "Vải thoáng khí, thấm hút mồ hôi.", category: "ao", special: "bc" },
+
+  { id: 25, name: "Áo khoác Bomber", img: "ak/ak1.jpg", price: 650000, gia: "650.000đ", describe: "Bomber cá tính, vải cao cấp.", category: "ak", special: "km" },
+  { id: 26, name: "Áo khoác Hoodie", img: "ak/ak2.jpg", price: 480000, gia: "480.000đ", describe: "Hoodie nỉ ấm, hợp thời tiết se lạnh.", category: "ak", special: "bc" },
+  { id: 27, name: "Áo khoác Jean", img: "ak/ak3.jpg", price: 720000, gia: "720.000đ", describe: "Phong cách cá tính, trẻ trung.", category: "ak", special: "hot" },
+  { id: 28, name: "Áo khoác Gió", img: "ak/ak4.jpg", price: 520000, gia: "520.000đ", describe: "Chống gió, nhẹ, dễ gấp gọn.", category: "ak", special: "km" },
+  { id: 29, name: "Áo khoác Dù", img: "ak/ak5.jpg", price: 450000, gia: "450.000đ", describe: "Vải dù chống nước nhẹ.", category: "ak", special: "bc" },
+  { id: 30, name: "Áo khoác Da", img: "ak/ak6.jpg", price: 1100000, gia: "1.100.000đ", describe: "Da PU cao cấp, phong cách mạnh mẽ.", category: "ak", special: "hot" },
+  { id: 31, name: "Áo khoác Kaki", img: "ak/ak7.jpg", price: 580000, gia: "580.000đ", describe: "Kaki dày dặn, form đứng.", category: "ak", special: "km" },
+  { id: 32, name: "Áo khoác Cardigan", img: "ak/ak8.jpg", price: 390000, gia: "390.000đ", describe: "Len mỏng, khoác nhẹ nhàng.", category: "ak", special: "bc" },
+
+  { id: 33, name: "Quần dài Kaki", img: "qd/qd1.jpg", price: 390000, gia: "390.000đ", describe: "Kaki form đẹp, chất liệu thoáng mát.", category: "qd", special: "km" },
+  { id: 34, name: "Quần dài thể thao", img: "qd/qd2.jpg", price: 300000, gia: "300.000đ", describe: "Co giãn, phù hợp vận động.", category: "qd", special: "bc" },
+  { id: 35, name: "Quần dài Cargo", img: "qd/qd3.jpg", price: 520000, gia: "520.000đ", describe: "Nhiều túi, phong cách streetwear.", category: "qd", special: "hot" },
+  { id: 36, name: "Quần dài Âu", img: "qd/qd4.jpg", price: 560000, gia: "560.000đ", describe: "Quần âu lịch sự, ống đứng.", category: "qd", special: "km" },
+  { id: 37, name: "Quần dài Jean đen", img: "qd/qd5.jpg", price: 470000, gia: "470.000đ", describe: "Jean đen dễ phối đồ.", category: "qd", special: "bc" },
+  { id: 38, name: "Quần dài Linen", img: "qd/qd6.jpg", price: 410000, gia: "410.000đ", describe: "Vải linen nhẹ, thoáng mát.", category: "qd", special: "hot" },
+  { id: 39, name: "Quần dài Nỉ", img: "qd/qd7.jpg", price: 340000, gia: "340.000đ", describe: "Nỉ mềm, ấm áp.", category: "qd", special: "km" },
+  { id: 40, name: "Quần dài Ống suông", img: "qd/qd8.jpg", price: 430000, gia: "430.000đ", describe: "Ống suông rộng thoải mái.", category: "qd", special: "bc" }
+
+];

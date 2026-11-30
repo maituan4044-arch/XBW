@@ -1,0 +1,2 @@
+"object"!=typeof globalThis&&(globalThis=window),(this.webpackJsonp=this.webpackJsonp||[]).push([[51],{"8gff":function(t,e,o){"use strict";o.r(e),o.d(e,"getTimePlatform",(function(){return n}));var i=o("bUXd");function n(){return i.default.getTimeNow()}}}]);
+//# sourceMappingURL=../sourcemaps/lazy/51.441904aaf5582b81bb99.js.map

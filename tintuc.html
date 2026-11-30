@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Tin tức - Shop QUAN AO</title>
+    <style>
+        .news-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .news-card {
+            transition: box-shadow .2s;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 0 12px rgba(0, 0, 0, .25);
+        }
+
+        .news-card .title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container-fluid bg-info text-dark p-2 d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none m-0 me-4" href="index.html">
+                <img src="img/logo.jpg" alt="Logo" width="60" height="60">
+                <span class="ms-2 fw-bold">Shop QUAN AO</span>
+            </a>
+
+            <form class="d-flex m-0 me-auto" style="width: 350px;">
+            </form>
+
+            <ul class="nav d-flex m-0 align-items-center me-2">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="index.html">Trang Chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="">Khuyến Mãi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="product.html">Sản Phẩm</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="tintuc.html">Tin Tức</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="">Liên hệ</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold d-flex align-items-center gap-2" href="cart.html">
+
+                        <span class="position-relative fs-5 lh-1">
+                            <i class="bi bi-cart3"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 10px;" id="countCart">0</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+         <div class="container-fluid bg-warning">
+        <ul class="nav">
+            <li class="nav-item">
+                <img src="" alt="">
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">QUAN</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO KHOAC</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">AO LEN</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">QUAN DAI</a>
+            </li>
+        </ul>
+    </div>
+    </header>
+
+    <div class="container my-4">
+        <h1 class="mb-3">Tin tức</h1>
+
+        <!-- Tìm kiếm + lọc theo chuyên mục -->
+        <div class="row g-2 mb-4">
+            <div class="col-md-5">
+                <input type="text" id="timkiem" class="form-control" placeholder="Tìm tin tức theo tiêu đề...">
+            </div>
+            <div class="col-md-7 d-flex flex-wrap gap-2" id="chuyenmuc"></div>
+        </div>
+
+        <div class="row g-4" id="danhsach"></div>
+        <p id="khongco" class="text-center text-muted mt-4" style="display:none;">Không tìm thấy tin tức phù hợp.</p>
+    </div>
+
+    <footer class="my-footer">
+        <h3>SHOP QUẦN ÁO NAM</h3>
+        <p>Địa chỉ: Số 123 Đường ABC, TP. HCM</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>&copy; 2026 Bản quyền thuộc về Shop Quần Áo.</p>
+    </footer>
+
+    <script src="tintuc.js"></script>
+    <script>
+        let chuyenMucDangChon = "Tất cả";
+
+        // Hiển thị danh sách tin theo chuyên mục + từ khóa tìm kiếm
+        function hienThiTin() {
+            const tuKhoa = document.getElementById("timkiem").value.trim().toLowerCase();
+            const ds = tintuc.filter(function (t) {
+                const dungMuc = chuyenMucDangChon === "Tất cả" || t.category === chuyenMucDangChon;
+                const dungTen = t.title.toLowerCase().includes(tuKhoa);
+                return dungMuc && dungTen;
+            });
+
+            let html = "";
+            for (let i = 0; i < ds.length; i++) {
+                html += `<div class="col-md-4 col-sm-6">
+                    <div class="news-card card h-100">
+                        <img src="img/${ds[i].img}" alt="${ds[i].title}">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success align-self-start mb-2">${ds[i].category}</span>
+                            <h5 class="title">${ds[i].title}</h5>
+                            <p class="text-muted small mb-2"><i class="bi bi-calendar3"></i> ${formatDate(ds[i].date)}</p>
+                            <p>${ds[i].summary}</p>
+                            <a href="tintuc-chitiet.html?id=${ds[i].id}" class="btn btn-dark mt-auto">Đọc tiếp</a>
+                        </div>
+                    </div>
+                </div>`;
+            }
+            document.getElementById("danhsach").innerHTML = html;
+            document.getElementById("khongco").style.display = ds.length === 0 ? "block" : "none";
+        }
+
+        // Tạo các nút chuyên mục từ dữ liệu
+        function taoChuyenMuc() {
+            const ten = ["Tất cả"];
+            tintuc.forEach(function (t) {
+                if (!ten.includes(t.category)) ten.push(t.category);
+            });
+            let html = "";
+            ten.forEach(function (m) {
+                const active = m === chuyenMucDangChon ? "btn-success" : "btn-outline-success";
+                html += `<button type="button" class="btn btn-sm ${active}" onclick="chonChuyenMuc('${m}')">${m}</button>`;
+            });
+            document.getElementById("chuyenmuc").innerHTML = html;
+        }
+
+        function chonChuyenMuc(m) {
+            chuyenMucDangChon = m;
+            taoChuyenMuc();
+            hienThiTin();
+        }
+
+        document.getElementById("timkiem").addEventListener("input", hienThiTin);
+        taoChuyenMuc();
+        hienThiTin();
+    </script>
+    <script src="auth.js"></script>
+    <script src="countcart.js"></script>
+</body>
+
+</html>

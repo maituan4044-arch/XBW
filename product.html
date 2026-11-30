@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="guard.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container-fluid bg-info text-dark p-2 d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none m-0 me-4" href="#">
+                <img src="img/logo.jpg" alt="Logo" width="60" height="60">
+                <span class="ms-2 fw-bold">Shop quần áo nam Hoàng Tuan</span>
+            </a>
+
+            <form class="d-flex m-0 me-auto" style="width: 350px;">
+            <input class="form-control me-2" type="text" placeholder="Search">
+            <button class="btn btn-primary" type="button">Search</button>
+        </form>
+
+            <ul class="nav d-flex m-0 align-items-center me-2">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href=""></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="tintuc.html">Tin Tức</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-bold" href="">Liên hệ</a>
+                </li>
+                <div class="d-flex align-items-center gap-3 fs-5">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-bold d-flex align-items-center gap-2" href="cart.html">
+                           
+                            <span class="position-relative fs-5 lh-1">
+                                <i class="bi bi-cart3"></i>
+                                <span
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                    style="font-size: 10px;" id="countCart">0</span>
+                            </span>
+                        </a>
+                    </li>
+            </ul>
+        </div>
+    </header>
+    <div class="container-fluid bg-warning">
+        <ul class="nav">
+            <li class="nav-item">
+                <img src="" alt="">
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">quần</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">áo</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">áo len</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">áo khoác</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">quần thun</a>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="container p-2">
+        <div class="row row-cols-5">
+            <div class="col border text-center p-2">
+                <div class="mb-3 category-img justify-content-center d-flex align-items-center" style="height: 150px;">
+                    <img src="img/icon-quan-ao.png" alt="">
+                </div>
+                <h5></h5>
+                <p>sản phẩm</p>
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <div class="container">
+        <div class="row" id="show-8product">
+        </div>
+    </div>
+
+
+
+
+    <footer class="my-footer  bg-success text-dark p-2">
+        <h3 style="color: yellow;">SHOP QUẦN ÁO NAM HOÀNG TUAN</h3>
+        <p>Địa chỉ: Số 123 Đường ABC, TP. HCM</p>
+        <p>Điện thoại: 0123 456 789</p>
+        <p>&copy; 2026 Bản quyền thuộc về SHOP NHẠC QUẦN ÁO NAM HOÀNG TUẤN.</p>
+    </footer>
+
+
+
+
+    <script src="products.js"></script>
+    <script>
+        // Hiển thị toàn bộ sản phẩm
+        let html = "";
+        for (let i = 0; i < products.length; i++) {
+            html += `<div class="col-md-3 col-6">
+                <div class="product p-2">
+                    <img src="img/${products[i].img}" alt="${products[i].name}">
+                    <h3 class="fs-5">${products[i].name}</h3>
+                    <p>${products[i].describe}</p>
+                    <h4>${products[i].gia}</h4>
+                    <button type="button" class="btn btn-info" onclick="window.location.href='cart.html'">Mua ngay</button>
+                    <button type="button" class="btn btn-dark" onclick="detail(${products[i].id})">Chi tiết</button>
+                </div>
+            </div>`;
+        }
+        document.getElementById("show-8product").innerHTML = html;
+
+        function detail(id) {
+            window.location.href = `detail.html?id=${id}`;
+        }
+    </script>
+    <script src="auth.js"></script>
+    <script src="countcart.js"></script>
+</body>
+
+</html>
